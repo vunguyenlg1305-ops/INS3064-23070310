@@ -4,8 +4,8 @@ Hoang Thi Yen Nhi · 23070466 · INS3064
 
 | Assignment | Source | Demo |
 | --- | --- | --- |
-| Exercise 03 | [Contact, calculator and login](exercise/) | https://youtu.be/iuqnWL5XcWM |
-| Homework 03 | [Registration and survey](homework/) | https://youtu.be/h5rlx3VhT8o |
+| Exercise 03 | [Contact, calculator and login](exercise/) |  |
+| Homework 03 | [Registration and survey](homework/) |  |
 
 ## Three takeaways
 
