@@ -1,6 +1,6 @@
 # Week 02 — Exercise 02
 
-Hoang Thi Yen Nhi · 23070466
+Nguyen Long Vu · 23070310
 
 ## Task
 Practice conditions, loops and functions using three PHP pages.
