@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INS3064 Week 15 — Exercise A: jQuery UI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Week 15 — Exercise A: Interactive jQuery UI</h1>
+    <p class="subtitle">INS3064 · Nguyen Long Vu (23070310) · Accordion, Tabs &amp; Modal</p>
+
+    <!-- Part 1: Accordion -->
+    <section class="section">
+        <h2>1. Accordion Menu</h2>
+        <div class="accordion">
+            <div class="accordion-item">
+                <button type="button" class="accordion-header">PHP Basics <span>+</span></button>
+                <div class="accordion-panel">Variables, control flow, functions, arrays, and server-side form handling with superglobals.</div>
+            </div>
+            <div class="accordion-item">
+                <button type="button" class="accordion-header">MySQL &amp; PDO <span>+</span></button>
+                <div class="accordion-panel">Relational database design (3NF), JOINs, aggregates, and SQL-injection-safe PDO prepared statements.</div>
+            </div>
+            <div class="accordion-item">
+                <button type="button" class="accordion-header">Sessions &amp; Security <span>+</span></button>
+                <div class="accordion-panel">Authentication with <code>password_hash()</code>, CSRF tokens, output escaping, and secure cookie flags.</div>
+            </div>
+            <div class="accordion-item">
+                <button type="button" class="accordion-header">jQuery &amp; AJAX <span>+</span></button>
+                <div class="accordion-panel">Smooth DOM manipulation, event delegation, debounced live search, and asynchronous JSON APIs.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Part 2: Tabs -->
+    <section class="section">
+        <h2>2. Tab Navigation</h2>
+        <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="tab-overview">Overview</button>
+            <button type="button" class="tab-btn" data-tab="tab-features">Features</button>
+            <button type="button" class="tab-btn" data-tab="tab-contact">Contact</button>
+        </div>
+        <div id="tab-overview" class="tab-panel active">
+            <p>This tab bar uses <code>data-tab</code> attributes linked to panel IDs. Only the active tab's panel is visible.</p>
+        </div>
+        <div id="tab-features" class="tab-panel">
+            <ul>
+                <li>Zero page reloads using jQuery event handlers.</li>
+                <li>Accessible state classes toggled cleanly on click.</li>
+                <li>Consistent responsive layout across desktop and mobile.</li>
+            </ul>
+        </div>
+        <div id="tab-contact" class="tab-panel">
+            <p><strong>Student:</strong> Nguyen Long Vu (23070310)<br><strong>Course:</strong> INS3064 — VNU-IS</p>
+        </div>
+    </section>
+
+    <!-- Part 3: Modal -->
+    <section class="section">
+        <h2>3. Modal Popup</h2>
+        <button type="button" id="open-modal" class="btn">Open Modal</button>
+        <p style="margin-top:12px;"><a href="../ajax_app/index.html">Go to Exercises B &amp; C (AJAX Product List) &rarr;</a></p>
+    </section>
+</div>
+
+<div id="modal-overlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-head">
+            <h3 id="modal-title">Interactive jQuery Modal</h3>
+            <button type="button" class="modal-close" aria-label="Close">&times;</button>
+        </div>
+        <p>Close this modal using the <strong>Close</strong> button, the <strong>&times;</strong> icon, clicking outside the dialog, or pressing the <strong>Escape</strong> key.</p>
+        <button type="button" class="btn modal-close">Close</button>
+    </div>
+</div>
+
+<script>
+$(function () {
+    // 1. Accordion: one panel open at a time
+    $('.accordion-header').on('click', function () {
+        const $header = $(this);
+        const $panel = $header.next('.accordion-panel');
+
+        $('.accordion-header').not($header).removeClass('active').find('span').text('+');
+        $('.accordion-panel').not($panel).slideUp(200);
+
+        $header.toggleClass('active');
+        $header.find('span').text($header.hasClass('active') ? '−' : '+');
+        $panel.slideToggle(200);
+    });
+
+    // 2. Tabs
+    $('.tab-btn').on('click', function () {
+        const target = $(this).data('tab');
+        $('.tab-btn').removeClass('active');
+        $(this).addClass('active');
+        $('.tab-panel').removeClass('active').hide();
+        $('#' + target).addClass('active').fadeIn(180);
+    });
+
+    // 3. Modal popup
+    const $overlay = $('#modal-overlay');
+    function openModal() {
+        $overlay.fadeIn(200).attr('aria-hidden', 'false');
+    }
+    function closeModal() {
+        $overlay.fadeOut(180).attr('aria-hidden', 'true');
+    }
+
+    $('#open-modal').on('click', openModal);
+    $('.modal-close').on('click', closeModal);
+    $overlay.on('click', function (e) {
+        if (e.target === this) closeModal();
+    });
+    $(document).on('keydown', function (e) {
+        if (e.key === 'Escape' && $overlay.is(':visible')) closeModal();
+    });
+});
+</script>
+</body>
+</html>
