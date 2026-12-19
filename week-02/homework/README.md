@@ -1,6 +1,6 @@
 # Week 02 — Homework 02: Student Grade Calculator
 
-Hoang Thi Yen Nhi · 23070466
+Nguyen Long Vu · 23070310
 
 ## Task
 Calculate and rank results for seven fictional students with four scores each.
