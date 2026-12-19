@@ -1,23 +1,23 @@
 <?php
 
 // Personal information
-$fullName = "Hoang Hiep";
-$studentId = "22071204";
-$bio = "I am a Computer Science student interested in software development and data-driven applications. I enjoy building practical projects and continuously improving my programming skills.";
+$fullName = "Nguyen Long Vu";
+$studentId = "23070310";
+$bio = "I am a student at VNU International School interested in web development, database design, and multimedia applications. I enjoy building practical PHP and MySQL projects and continuously improving my programming skills.";
 
 $profilePhoto = "profile.jpg";
 
 // Education history
 $education = [
     [
-        "school" => "VNU International School",
-        "degree" => "Bachelor of Science in Computer Science",
-        "period" => "2022 - Present"
+        "school" => "VNU International School (VNU-IS)",
+        "degree" => "Bachelor's Program — INS3064 Multimedia Design & Web Development",
+        "period" => "2023 - Present"
     ],
     [
         "school" => "High School",
         "degree" => "High School Diploma",
-        "period" => "2019 - 2022"
+        "period" => "2020 - 2023"
     ]
 ];
 
@@ -41,7 +41,7 @@ $hobbies = [
 $welcomeMessage = "Welcome to " . $fullName . "'s personal portfolio.";
 
 // Example of PHP variable interpolation
-$profileTitle = "About " . $fullName;
+$profileTitle = "About $fullName";
 
 ?>
 
@@ -213,7 +213,11 @@ $profileTitle = "About " . $fullName;
 
         <div class="profile">
             <div class="photo">
-                <img src="<?= $profilePhoto ?>" alt="Profile photo">
+                <?php if (is_file(__DIR__ . '/' . $profilePhoto)): ?>
+                    <img src="<?= htmlspecialchars($profilePhoto, ENT_QUOTES, 'UTF-8') ?>" alt="Profile photo">
+                <?php else: ?>
+                    <span style="font-size: 2.2rem; letter-spacing: 2px;">NLV</span>
+                <?php endif; ?>
             </div>
 
             <div>
