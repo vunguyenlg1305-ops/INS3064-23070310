@@ -1,5 +1,5 @@
 <?php
-// INS3064 | Week 02 | Hoang Thi Yen Nhi | 23070466
+// INS3064 | Week 02 | Nguyen Long Vu| 23070310
 // Each student has an indexed list of test scores.
 $students = [
     ['name' => 'An Nguyen', 'scores' => [60, 75, 70, 75]],
