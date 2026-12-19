@@ -1,8 +1,8 @@
 /*
  * ============================================================
  * University Database Queries Assignment
- * Name: Hoang Hiep
- * Student ID: 22071204
+ * Name: Long Vu
+ * Student ID: 23070310
  * Assignment: 05
  * Date: 2026-10-06
  * PostgreSQL
