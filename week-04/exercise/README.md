@@ -1,5 +1,5 @@
 # Exercise 04 — Three relational databases
-Hoang Thi Yen Nhi · 23070466
+Nguyen Long Vu - 23070310
 
 ## Task
 Create three schemas and demonstrate how foreign keys preserve relationships.
