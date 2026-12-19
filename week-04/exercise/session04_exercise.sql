@@ -1,4 +1,4 @@
--- Hoang Thi Yen Nhi | 23070466 | INS3064 Exercise 04 | 2026-12-19
+-- Nguyen Long Vu | 23070310 | INS3064 Exercise 04 | 2026-12-19
 -- Import once on a clean lab server. Sections A, B and C are independent.
 SET NAMES utf8mb4;
 
