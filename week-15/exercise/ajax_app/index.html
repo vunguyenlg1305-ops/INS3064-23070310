@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INS3064 Week 15 — Exercises B &amp; C: AJAX Product App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>AJAX Product List &amp; Live Search</h1>
+    <p class="subtitle">INS3064 Week 15 Exercises B &amp; C · 300ms Debounce · Nguyen Long Vu (23070310)</p>
+
+    <div id="feedback" class="alert"></div>
+
+    <form id="add-form" class="add-form">
+        <input type="text" id="prod-name" placeholder="Product name" required>
+        <input type="number" id="prod-price" step="0.01" min="0.01" placeholder="Price ($)" required>
+        <input type="number" id="prod-stock" step="1" min="0" placeholder="Stock" value="10" required>
+        <button type="submit" class="btn">Add Product</button>
+    </form>
+
+    <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search products (300ms debounce)...">
+    </div>
+    <div id="search-results-info" class="status">Loading products...</div>
+
+    <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead>
+        <tbody id="product-tbody"></tbody>
+    </table>
+    <p style="margin-top:16px;"><a href="../jquery_ui/index.html">&larr; Back to Exercise A (jQuery UI)</a></p>
+</div>
+
+<script>
+$(function () {
+    function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (m) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+    }
+
+    function highlight(name, query) {
+        const safeName = escapeHtml(name);
+        if (!query) return safeName;
+        const safeQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return safeName.replace(new RegExp('(' + safeQuery + ')', 'gi'), '<mark>$1</mark>');
+    }
+
+    function showMessage(type, text) {
+        $('#feedback').removeClass('alert-success alert-error')
+            .addClass('alert-' + type).text(text).fadeIn(150);
+        setTimeout(() => $('#feedback').fadeOut(250), 3000);
+    }
+
+    function debounce(fn, delay) {
+        let timer = null;
+        return function (...args) {
+            clearTimeout(timer);
+            timer = setTimeout(() => fn.apply(this, args), delay);
+        };
+    }
+
+    function renderProducts(products, query) {
+        const $tbody = $('#product-tbody').empty();
+        if (!products || products.length === 0) {
+            $tbody.append('<tr><td colspan="5">No products found.</td></tr>');
+            return;
+        }
+        products.forEach(function (p) {
+            const row = `<tr>
+                <td>${Number(p.id)}</td>
+                <td>${highlight(p.name, query)}</td>
+                <td>$${Number(p.price).toFixed(2)}</td>
+                <td>${Number(p.stock)}</td>
+                <td><button type="button" class="btn btn-danger btn-delete" data-id="${Number(p.id)}" data-name="${escapeHtml(p.name)}">Delete</button></td>
+            </tr>`;
+            $tbody.append(row);
+        });
+    }
+
+    function loadProducts(query = '') {
+        const isSearch = query.length > 0;
+        $('#search-results-info').text(isSearch ? 'Searching...' : 'Loading products...');
+        const url = isSearch ? 'search.php?q=' + encodeURIComponent(query) : 'api.php?action=list';
+
+        $.ajax({
+            url: url,
+            method: 'GET',
+            dataType: 'json',
+            success: function (res) {
+                if (res.success) {
+                    renderProducts(res.products, query);
+                    const count = res.products.length;
+                    $('#search-results-info').text(
+                        isSearch ? `Showing ${count} result(s) for "${query}"` : `Showing ${count} product(s)`
+                    );
+                } else {
+                    showMessage('error', res.error || 'Failed to load products.');
+                }
+            },
+            error: function () {
+                $('#search-results-info').text('Error loading products.');
+                showMessage('error', 'Network error while fetching products.');
+            }
+        });
+    }
+
+    // Add product
+    $('#add-form').on('submit', function (e) {
+        e.preventDefault();
+        $.ajax({
+            url: 'api.php?action=add',
+            method: 'POST',
+            dataType: 'json',
+            data: {
+                name: $('#prod-name').val().trim(),
+                price: $('#prod-price').val(),
+                stock: $('#prod-stock').val()
+            },
+            success: function (res) {
+                if (res.success) {
+                    $('#add-form')[0].reset();
+                    $('#prod-stock').val('10');
+                    showMessage('success', 'Product added successfully!');
+                    loadProducts($('#search-input').val().trim());
+                } else {
+                    showMessage('error', (res.errors || [res.error]).join(' '));
+                }
+            },
+            error: function (xhr) {
+                const msg = xhr.responseJSON?.errors?.join(' ') || 'Could not add product.';
+                showMessage('error', msg);
+            }
+        });
+    });
+
+    // Event delegation for Delete
+    $(document).on('click', '.btn-delete', function () {
+        const id = $(this).data('id');
+        const name = $(this).data('name');
+        if (!confirm(`Delete "${name}"?`)) return;
+
+        $.ajax({
+            url: 'api.php?action=delete',
+            method: 'POST',
+            dataType: 'json',
+            data: { id: id },
+            success: function (res) {
+                if (res.success) {
+                    showMessage('success', `Deleted "${name}".`);
+                    loadProducts($('#search-input').val().trim());
+                } else {
+                    showMessage('error', res.error || 'Delete failed.');
+                }
+            },
+            error: function () {
+                showMessage('error', 'Network error while deleting product.');
+            }
+        });
+    });
+
+    // Debounced live search (300ms)
+    const debouncedSearch = debounce(function () {
+        loadProducts($('#search-input').val().trim());
+    }, 300);
+
+    $('#search-input').on('keyup', debouncedSearch);
+
+    // Initial load
+    loadProducts('');
+});
+</script>
+</body>
+</html>
