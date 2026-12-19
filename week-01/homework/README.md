@@ -11,10 +11,10 @@ Create a personal portfolio page using PHP embedded in HTML. Practice using PHP 
 
 ## How to Run
 1. Start Apache in XAMPP.
-2. Place the project in `C:\xampp\htdocs\ins3064\INS3064-22071204\week-01\homework`.
+2. Place the project in `C:\xampp\htdocs\INS3064-23070310\week-01\homework`.
 3. Open the following URL in your browser:
 
-   `http://localhost/ins3064/INS3064-22071204/week-01/homework/portfolio.php`
+   `http://localhost/INS3064-23070310/week-01/homework/portfolio.php`
 
 Alternatively, run PHP's built-in development server from the project directory:
 
@@ -47,4 +47,3 @@ Then visit `http://localhost:8000/portfolio.php`.
 
 ## Demo Video
 [Homework 01 Demo](<[YouTube URL](https://youtu.be/AjhcorfRIDg?si=wt8jKh2Azg4MMfEo)>)
-
