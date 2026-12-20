@@ -1,6 +1,6 @@
 # Week 03 — Homework 03
 
-Hoang Thi Yen Nhi · 23070466
+Nguyen Long Vu · 23070310
 
 ## Task
 Guide a visitor from registration through a programming survey to a summary.
@@ -11,9 +11,9 @@ Guide a visitor from registration through a programming survey to a summary.
 - [summary.php](summary.php) — Display both sets of answers and allow a restart.
 
 ## How to run
-Save the files in `C:/xampp/htdocs/INS3064-23070466/week-03/homework/`. Start Apache in XAMPP. No database is needed. Use fictional test data.
+Save the files in `C:/xampp/htdocs/INS3064-23070310/week-03/homework/`. Start Apache in XAMPP. No database is needed. Use fictional test data.
 
-[Register](http://localhost/INS3064-23070466/week-03/homework/register.php) · [Survey](http://localhost/INS3064-23070466/week-03/homework/survey.php) · [Summary](http://localhost/INS3064-23070466/week-03/homework/summary.php)
+[Register](http://localhost/INS3064-23070310/week-03/homework/register.php) · [Survey](http://localhost/INS3064-23070310/week-03/homework/survey.php) · [Summary](http://localhost/INS3064-23070310/week-03/homework/summary.php)
 
 ## What I built
 Guide a visitor from registration through a programming survey to a summary. The pages use POST and server-side validation.
@@ -31,4 +31,4 @@ Session data remains available after a redirect. The passwords are checked and d
 A new registration clears any earlier survey so that the summary cannot mix two responses.
 
 ## Demo video
-https://youtu.be/h5rlx3VhT8o
+[Watch Homework 03 Demo](https://www.youtube.com/watch?v=Y4MWLsQkeuw)
