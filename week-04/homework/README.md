@@ -24,4 +24,4 @@ A unique student-course pair would block retakes. Including semester_id in the u
 
 ## Demo video
 
-[Watch Homework 04](https://youtu.be/5NgqOXKQRO8)
+[Watch Homework 04 Demo](https://www.youtube.com/watch?v=doGwOUAqz7w)
