@@ -5,7 +5,7 @@ Nguyen Long Vu · 23070310 · INS3064
 | Assignment | Source | Demo |
 | --- | --- | --- |
 | Exercise 07 | [JOINs, Aggregates, Reporting & Complex Queries (`shop_db`)](exercise/) | *(Add YouTube URL after recording OBS demo)* |
-| Homework 07 | [10 Advanced Bookstore SQL Queries (`bookstore_db`)](homework/) | *(Add YouTube URL after recording OBS demo)* |
+| Homework 07 | [10 Advanced Bookstore SQL Queries (`bookstore_db`)](homework/) | [Watch Homework 07 Demo](https://www.youtube.com/watch?v=5F14Ei-Vmdg) |
 
 ## Three takeaways
 
