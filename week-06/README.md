@@ -5,7 +5,7 @@ Nguyen Long Vu · 23070310 · INS3064
 | Assignment | Source | Demo |
 | --- | --- | --- |
 | Exercise 06 | [Blog, E-commerce, and 3NF Normalization](exercise/) | *(Add YouTube URL after recording OBS demo)* |
-| Homework 06 | [Online Bookstore Database Design (ERD & 3NF Schema)](homework/) | *(Add YouTube URL after recording OBS demo)* |
+| Homework 06 | [Online Bookstore Database Design (ERD & 3NF Schema)](homework/) | [Watch Homework 06 Demo](https://www.youtube.com/watch?v=vy0yxd7pCzw) |
 
 ## Three takeaways
 
