@@ -5,7 +5,7 @@ Nguyen Long Vu · 23070310 · INS3064
 | Assignment | Source | Demo |
 | --- | --- | --- |
 | Exercise 03 | [Contact, calculator and login](exercise/) |  |
-| Homework 03 | [Registration and survey](homework/) |  |
+| Homework 03 | [Registration and survey](homework/) | [Watch Homework 03 Demo](https://www.youtube.com/watch?v=Y4MWLsQkeuw) |
 
 ## Three takeaways
 
