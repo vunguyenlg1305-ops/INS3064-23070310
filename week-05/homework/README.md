@@ -12,7 +12,7 @@ Write and execute 10 SQL queries against the University Course Registration data
 ## How to Run
 1. Start Apache and MySQL in XAMPP.
 2. Make sure the `university_db` database from Homework 04 has been created and populated.
-3. Place the project in `C:\xampp\htdocs\ins3064\INS3064-22071204\week-05\homework\`.
+3. Place the project in `C:\xampp\htdocs\INS3064-23070310\week-05\homework\`.
 4. Open phpMyAdmin in your browser:
 
    `http://localhost/phpmyadmin/`
@@ -58,4 +58,4 @@ Write and execute 10 SQL queries against the University Course Registration data
 - Added descriptive comments and formatted output examples to make each query easier to understand and review.
 
 ## Demo Video
-[Homework 05 Demo](<[YouTube URL](https://youtu.be/gNhZ7Xh-Ezc?si=HA26iQDEwMQdb27M)>)
+[Watch Homework 05 Demo](https://www.youtube.com/watch?v=pEJZqjgMwUE)
