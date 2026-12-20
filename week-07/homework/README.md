@@ -29,4 +29,4 @@ Write 10 advanced, documented SQL queries against the Online Bookstore database 
 - How to generate a complete 12-month reporting axis using `UNION ALL` and `LEFT JOIN`.
 
 ## Demo Video
-*(Add YouTube URL here — Title format: `INS3064 | W07 | Homework 07 | Bookstore Queries | 23070310`)*
+[Watch Homework 07 Demo](https://www.youtube.com/watch?v=5F14Ei-Vmdg)
