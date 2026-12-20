@@ -1,5 +1,5 @@
 # Homework 04 — University course registration
-Hoang Thi Yen Nhi · 23070466
+Nguyen Long Vu · 23070310
 
 ## Task
 Model course registrations, including retakes, pending grades and a four-point grading scale.
