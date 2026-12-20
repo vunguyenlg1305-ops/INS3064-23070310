@@ -29,4 +29,4 @@ Design a complete Third Normal Form (3NF) relational database for an Online Book
 - Choosing appropriate referential actions (`CASCADE`, `RESTRICT`, `SET NULL`) for each foreign key.
 
 ## Demo Video
-*(Add YouTube URL here — Title format: `INS3064 | W06 | Homework 06 | Bookstore Database Design | 23070310`)*
+[Watch Homework 06 Demo](https://www.youtube.com/watch?v=vy0yxd7pCzw)
