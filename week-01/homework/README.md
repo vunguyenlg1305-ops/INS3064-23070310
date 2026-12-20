@@ -46,4 +46,4 @@ Then visit `http://localhost:8000/portfolio.php`.
 - Adjusted the CSS layout and spacing to keep the portfolio readable and visually consistent.
 
 ## Demo Video
-[Homework 01 Demo](<[YouTube URL](https://youtu.be/AjhcorfRIDg?si=wt8jKh2Azg4MMfEo)>)
+[Watch Homework 01 Demo](https://www.youtube.com/watch?v=Y5BDlQv0VW8)
