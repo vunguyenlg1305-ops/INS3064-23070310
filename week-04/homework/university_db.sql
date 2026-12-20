@@ -1,4 +1,4 @@
--- Hoang Thi Yen Nhi | Student ID 23070466
+-- Nguyen Long Vu | Student ID 23070310
 -- INS3064 | Homework 04 | University Course Registration | 2026-12-19
 -- WARNING: The required reset deletes university_db. Use a clean course instance only.
 SET NAMES utf8mb4;
